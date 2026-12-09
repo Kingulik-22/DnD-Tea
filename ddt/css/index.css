@@ -1,0 +1,34 @@
+:root{
+
+
+    body{
+        background-color: #000;
+        color: #fff;
+    }
+    p{
+        margin: 0;
+        font-size: 20px;
+        font-family: sans-serif;
+    }
+    h1{
+        margin: 0;
+        font-family: sans-serif;
+    }
+}
+
+.head__page{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    padding-inline: 40px;
+}
+
+.links{
+    display: flex;
+    gap: 10px;
+}
+
+.link__phon{
+    border: 2px solid #fff;
+}
