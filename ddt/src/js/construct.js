@@ -1,5 +1,6 @@
 let page = 0
 const present = [0, 20, 40, 60, 80, 100]
+const buttonStatusClearer = new CustomEvent("clearStat", { detail: { any: 'data' } });
 const construct__page = document.querySelector("#construct__page")
 
 const bar = document.querySelector("#scrol")
@@ -42,7 +43,35 @@ page0_text2.textContent = "Уровень"
 page0_content.appendChild(page0_text2)
 
 
+
+
+
+class ButtonPage{
+    constructor(txt){
+        this.button = document.createElement("button")
+        this.button.classList.add("content2__punct")
+        this.text = document.createElement("h2")
+        this.text.textContent = txt
+        this.button.appendChild(this.text)
+        this.button.addEventListener("click", () => {
+            constructUpdate()
+            this.button.classList.remove("content2__punct")
+            this.button.classList.add("content2__punct__presed")
+        })
+        document.addEventListener("clearStat", () => {
+            this.button.classList.remove("content2__punct__presed")
+            this.button.classList.add("content2__punct")
+        })
+    }
+}
+
+
+
+
+
+
 // 2я страница
+
 
 const page1 = document.createElement("div")
 page1.classList.add("construct__inputs")
@@ -57,114 +86,147 @@ const page1_content = document.createElement("div")
 page1_content.classList.add("content2")
 page1.appendChild(page1_content)
 
-const page1_button1 = document.createElement("button")
-page1_button1.classList.add("content2__punct")
-page1_content.appendChild(page1_button1)
-const page1_text1 = document.createElement("h2")
-page1_text1.textContent = "Артефактор"
-page1_button1.appendChild(page1_text1)
+let p1b0 = new ButtonPage("Артефактор")
+page1_content.appendChild(p1b0.button)
 
-const page1_button2 = document.createElement("button")
-page1_button2.classList.add("content2__punct")
-page1_content.appendChild(page1_button2)
-const page1_text2 = document.createElement("h2")
-page1_text2.textContent = "Бард"
-page1_button2.appendChild(page1_text2)
+let p1b1 = new ButtonPage("Бард")
+page1_content.appendChild(p1b1.button)
 
-const page1_button3 = document.createElement("button")
-page1_button3.classList.add("content2__punct")
-page1_content.appendChild(page1_button3)
-const page1_text3 = document.createElement("h2")
-page1_text3.textContent = "Варвар"
-page1_button3.appendChild(page1_text3)
+let p1b2 = new ButtonPage("Варвар")
+page1_content.appendChild(p1b2.button)
 
-const page1_button4 = document.createElement("button")
-page1_button4.classList.add("content2__punct")
-page1_content.appendChild(page1_button4)
-const page1_text4 = document.createElement("h2")
-page1_text4.textContent = "Воин"
-page1_button4.appendChild(page1_text4)
+let p1b3 = new ButtonPage("Воин")
+page1_content.appendChild(p1b3.button)
 
-const page1_button5 = document.createElement("button")
-page1_button5.classList.add("content2__punct")
-page1_content.appendChild(page1_button5)
-const page1_text5 = document.createElement("h2")
-page1_text5.textContent = "Волшебник"
-page1_button5.appendChild(page1_text5)
+let p1b4 = new ButtonPage("Артефактор")
+page1_content.appendChild(p1b4.button)
 
-const page1_button6 = document.createElement("button")
-page1_button6.classList.add("content2__punct")
-page1_content.appendChild(page1_button6)
-const page1_text6 = document.createElement("h2")
-page1_text6.textContent = "Друид"
-page1_button6.appendChild(page1_text6)
+let p1b5 = new ButtonPage("Друид")
+page1_content.appendChild(p1b5.button)
 
-const page1_button7 = document.createElement("button")
-page1_button7.classList.add("content2__punct")
-page1_content.appendChild(page1_button7)
-const page1_text7 = document.createElement("h2")
-page1_text7.textContent = "Жрец"
-page1_button7.appendChild(page1_text7)
+let p1b6 = new ButtonPage("Жрец")
+page1_content.appendChild(p1b6.button)
 
-const page1_button8 = document.createElement("button")
-page1_button8.classList.add("content2__punct")
-page1_content.appendChild(page1_button8)
-const page1_text8 = document.createElement("h2")
-page1_text8.textContent = "Колдун"
-page1_button8.appendChild(page1_text8)
+let p1b7 = new ButtonPage("Колдун")
+page1_content.appendChild(p1b7.button)
 
-const page1_button9 = document.createElement("button")
-page1_button9.classList.add("content2__punct")
-page1_content.appendChild(page1_button9)
-const page1_text9 = document.createElement("h2")
-page1_text9.textContent = "Монах"
-page1_button9.appendChild(page1_text9)
+let p1b8 = new ButtonPage("Монах")
+page1_content.appendChild(p1b8.button)
 
-const page1_button10 = document.createElement("button")
-page1_button10.classList.add("content2__punct")
-page1_content.appendChild(page1_button10)
-const page1_text10 = document.createElement("h2")
-page1_text10.textContent = "Паладин"
-page1_button10.appendChild(page1_text10)
+let p1b9 = new ButtonPage("Паладин")
+page1_content.appendChild(p1b9.button)
 
-const page1_button11 = document.createElement("button")
-page1_button11.classList.add("content2__punct")
-page1_content.appendChild(page1_button11)
-const page1_text11 = document.createElement("h2")
-page1_text11.textContent = "Плут"
-page1_button11.appendChild(page1_text11)
+let p1b10 = new ButtonPage("Плут")
+page1_content.appendChild(p1b10.button)
 
-const page1_button12 = document.createElement("button")
-page1_button12.classList.add("content2__punct")
-page1_content.appendChild(page1_button12)
-const page1_text12 = document.createElement("h2")
-page1_text12.textContent = "Следопыт"
-page1_button12.appendChild(page1_text12)
+let p1b11 = new ButtonPage("Следопыт")
+page1_content.appendChild(p1b11.button)
 
-const page1_button13 = document.createElement("button")
-page1_button13.classList.add("content2__punct")
-page1_content.appendChild(page1_button13)
-const page1_text13 = document.createElement("h2")
-page1_text13.textContent = "Чародей"
-page1_button13.appendChild(page1_text13)
+let p1b12 = new ButtonPage("Чародей")
+page1_content.appendChild(p1b12.button)
 
 
 
 
+// 3я страница
+
+const page2 = document.createElement("div")
+page2.classList.add("construct__inputs")
+page2.id = "construct__inputs"
+const page2_title = document.createElement("div")
+page2_title.classList.add("construct__title")
+page2.appendChild(page2_title)
+const page2_title_p = document.createElement("h2")
+page2_title_p.textContent = "Виды"
+page2_title.appendChild(page2_title_p)
+const page2_content = document.createElement("div")
+page2_content.classList.add("content2")
+page2.appendChild(page2_content)
+
+let p2b0 = new ButtonPage("Аасимар")
+page2_content.appendChild(p2b0.button)
+
+let p2b1 = new ButtonPage("Ведьмовская кровь")
+page2_content.appendChild(p2b1.button)
+
+let p2b2 = new ButtonPage("Возрождённый")
+page2_content.appendChild(p2b2.button)
+
+let p2b3 = new ButtonPage("Волколак")
+page2_content.appendChild(p2b3.button)
+
+let p2b4 = new ButtonPage("Гном")
+page2_content.appendChild(p2b4.button)
+
+let p2b5 = new ButtonPage("Голиаф")
+page2_content.appendChild(p2b5.button)
+
+let p2b6 = new ButtonPage("Дампир")
+page2_content.appendChild(p2b6.button)
+
+let p2b7 = new ButtonPage("Дварф")
+page2_content.appendChild(p2b7.button)
+
+let p2b8 = new ButtonPage("Драконорождённый")
+page2_content.appendChild(p2b8.button)
+
+let p2b9 = new ButtonPage("Калаштар")
+page2_content.appendChild(p2b9.button)
+
+let p2b10 = new ButtonPage("Кованый")
+page2_content.appendChild(p2b10.button)
+
+let p2b11 = new ButtonPage("Кхоравар")
+page2_content.appendChild(p2b11.button)
+
+let p2b12 = new ButtonPage("Орк")
+page2_content.appendChild(p2b12.button)
+
+let p2b13 = new ButtonPage("Полурослик")
+page2_content.appendChild(p2b13.button)
+
+let p2b14 = new ButtonPage("Тифлинг")
+page2_content.appendChild(p2b14.button)
+
+let p2b15 = new ButtonPage("Человек")
+page2_content.appendChild(p2b15.button)
+
+let p2b16 = new ButtonPage("Ченжлинг")
+page2_content.appendChild(p2b16.button)
+
+let p2b17 = new ButtonPage("Шифтер")
+page2_content.appendChild(p2b17.button)
+
+let p2b18 = new ButtonPage("Эльф")
+page2_content.appendChild(p2b18.button)
 
 
+
+
+
+
+const page_index = [page0, page1, page2, page0, page0, page0]
+
+
+function constructUpdate(){
+    let construct__inputs = document.querySelector("#construct__inputs")
+
+    construct__page.removeChild(construct__inputs)
+    construct__page.appendChild(page_index[page])
+
+    document.dispatchEvent(buttonStatusClearer)
+}
 
 
 
 next.addEventListener("click", () => {
-    let construct__inputs = document.querySelector("#construct__inputs")
     if (page < 5){
-        if (page == 0){
-            construct__page.removeChild(construct__inputs)
-            construct__page.appendChild(page1)
-        }
 
+        
         ++page
+
+        constructUpdate()
+
         bar.style.width = present[page]+'%'
         console.log(page)
     }
@@ -172,12 +234,13 @@ next.addEventListener("click", () => {
 
 prev.addEventListener("click", () => {
     if (page > 0){
-        if (page == 1){
-            construct__page.removeChild(construct__inputs)
-            construct__page.appendChild(page0)
-        }
 
+        
         --page
+
+        construct__page.removeChild(construct__inputs)
+        construct__page.appendChild(page_index[page])
+
         bar.style.width = present[page]+'%'
         console.log(page)
     }

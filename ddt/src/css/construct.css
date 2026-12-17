@@ -76,14 +76,14 @@
 
 .content2{
     display: grid;
-    grid-template-columns: auto auto auto auto auto;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
 
     margin-top: 20px;
-    margin-inline: 40px;
+    margin-inline: 30px;
 }
 
 .content2__punct{
-    width: 97%;
+    width: 95%;
     height: 100px;
     margin-block: 5px;
 
@@ -103,4 +103,21 @@
     background-color: var(--col-ch);
 
     cursor: pointer;
+}
+
+.content2__punct__presed{
+    width: 95%;
+    height: 100px;
+    margin-block: 5px;
+
+    background-color: var(--col);
+    color: var(--bg-c);
+    border: 3px solid var(--col);
+
+    display: flex;
+    padding: 10px;
+
+    border: 3px solid var(--col);
+
+    transition: 0.3s;
 }
