@@ -3,10 +3,32 @@
 }
 
 .construct__page{
-    border: 3px solid var(--col);
+    /* border: 3px solid var(--col0); */
+    border: 0;
     border-radius: 15px;
 
     /* padding: 15px; */
+    position: relative;
+
+    background-color: var(--bg-c);
+
+    min-height: 620px;
+
+    /* z-index: 0; */
+}
+
+.construct__page::before{
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    bottom: -4px;
+    left: -4px;
+
+    border-radius: 18px;
+
+    background: var(--col-grad);
+    z-index: -3;
 }
 
 .scrol{
@@ -14,7 +36,25 @@
 }
 
 .separator{
-    border: 2px solid var(--col);
+    /* border: 2px solid var(--col0); */
+
+    position: relative;
+
+    margin-bottom: 30px;
+}
+
+.separator::before{
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    bottom: -2px;
+    left: -2px;
+
+    /* border-radius: 18px; */
+
+    background: var(--col-grad);
+    /* z-index: -1; */
 }
 
 .construct__inputs{
@@ -27,20 +67,43 @@
 }
 
 .scrol__bar{
-    border: 3px solid var(--col);
+    /* background-color: var(--col-grad); */
+    /* border: 3px solid var(--col0); */
+    /* border: 0; */
     
     margin: 10px;
 
     height: 5px;
+
+    position: relative;
+      
+    display: flex;
+    justify-content: end;
+}
+
+.scrol__bar::before{
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    bottom: -3px;
+    left: -3px;
+
+    /* border-radius: 18px; */
+
+   background: var(--col-grad);
+    z-index: 0;
 }
 
 .scrol__bar_fill{
-    background-color: var(--col);
+    background-color: var(--bg-c);
 
     height: 100%;
-    width: 0%;
+    width: 100%;
 
     transition: 0.3s;
+    
+    z-index: 1;
 }
 
 .scrol__btns{
@@ -48,23 +111,51 @@
     justify-content: space-between;
 
     margin-inline: 20px;
+    /* position: relative; */
+}
+
+
+.scrol__btns_border{
+    /* content: ''; */
+    /* position: absolute; */
+    /* top: -5px;
+    right: -5px;
+    bottom: -5px;
+    left: -5px; */
+    width: 91px;
+    height: 36px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 7px;
+
+    background: var(--col-grad);
+    z-index: 0;
 }
 
 .scrol__btn{
     background-color: var(--bg-c);
     color: var(--col);
-    border: 3px solid var(--col);
+    /* border: 3px solid var(--col0); */
+    border: 0;
     border-radius: 5px;
 
     width: 85px;
     height: 30px;
 
     transition: 0.3s;
+
+    position: relative;
+
+    z-index: 2;
 }
 
 .scrol__btn:hover{
     background-color: var(--col-ch);
 }
+
 
 .content{
     display: flex;
@@ -82,19 +173,61 @@
     margin-inline: 30px;
 }
 
-.content2__punct{
+.content3{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    margin-top: 20px;
+    margin-inline: 30px;
+}
+
+.content2__punct_border{
     width: 95%;
     height: 100px;
+
     margin-block: 5px;
 
-    background-color: var(--bg-c);
-    color: var(--col);
-    border: 3px solid var(--col);
+    position: relative;
+
+    z-index: 1;
 
     display: flex;
-    padding: 10px;
+    justify-content: center;
+    align-items: center;
+}
 
-    border: 3px solid var(--col);
+.content2__punct_border::before{
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    bottom: -3px;
+    left: -3px;
+
+    
+
+    /* border-radius: 7px; */
+
+    background: var(--col-grad);
+    z-index: 0;
+}
+
+.content2__punct{
+    /* margin: 0 auto; */
+    background-color: var(--bg-c);
+    color: var(--col0);
+    border: 0;
+
+    display: flex;
+    justify-content: start;
+    align-items: start;
+
+    width: 98%;
+    height: 96px;
+
+    position: absolute;
+
+    z-index: 2;
 
     transition: 0.3s;
 }
@@ -105,19 +238,23 @@
     cursor: pointer;
 }
 
-.content2__punct__presed{
-    width: 95%;
-    height: 100px;
-    margin-block: 5px;
 
-    background-color: var(--col);
-    color: var(--bg-c);
-    border: 3px solid var(--col);
+.content2__punct__presed{
+    /* margin: 0 auto; */
+    background-color: var(--col-ch0);
+    color: var(--col0);
+    border: 0;
 
     display: flex;
-    padding: 10px;
+    justify-content: start;
+    align-items: start;
 
-    border: 3px solid var(--col);
+    width: 98%;
+    height: 96px;
+
+    position: absolute;
+
+    z-index: 2;
 
     transition: 0.3s;
 }

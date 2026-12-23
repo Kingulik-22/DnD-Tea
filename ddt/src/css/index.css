@@ -1,8 +1,13 @@
 :root{
 
     --bg-c: #000;
-    --col: #fff;
-    --col-ch: #fff6;
+    --col0: #fff;
+    --col1: #ff3700;
+    --col2: #ffa500;
+    --col-grad: linear-gradient(135deg, var(--col1), var(--col2));
+    --col-ch: rgba(0, 0, 0, 0.4);
+    --col-ch0: rgba(0, 0, 0, 0);
+
 
     body{
         background-color: #000;
@@ -42,8 +47,8 @@
 
 .link__phon{
     background-color: var(--bg-c);
-    border: 2px solid var(--col);
-    color: var(--col);
+    border: 0;
+    color: var(--col0);
 
     border-radius: 5px;
     width: 130px;
@@ -51,6 +56,8 @@
     font-size: 20px;
 
     transition: 0.3s;
+
+    position: relative;
 }
 
 .link__phon:hover{
@@ -59,6 +66,20 @@
     cursor: pointer;
     /* color: var(--bg-c); */
 
+}
+
+.link__phon::before{
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    bottom: -3px;
+    left: -3px;
+
+    border-radius: 7px;
+
+    background: var(--col-grad);
+    z-index: -1;
 }
 
 
@@ -77,12 +98,16 @@
 
     height: 400px;
 
+    text-decoration: none;
+
+
 }
 
 .main__btn{
     background-color: var(--bg-c);
-    color: var(--col);
-    border: 3px solid var(--col);
+    color: var(--col0);
+    /* border: 3px solid var(--col); */
+    border: 0;
     border-radius: 40px;
 
     padding: 10px;
@@ -91,6 +116,9 @@
     font-size: 50px;
 
     transition: 0.3s;
+
+    position: relative;
+
 }
 
 .main__btn:hover{
@@ -99,4 +127,18 @@
     cursor: pointer;
     /* color: var(--bg-c); */
 
+}
+
+.main__btn::before{
+    content: '';
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    bottom: -5px;
+    left: -5px;
+
+    border-radius: 45px;
+
+    background: var(--col-grad);
+    z-index: -1;
 }
