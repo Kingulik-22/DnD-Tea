@@ -1,5 +1,5 @@
 let page = 0
-const present = [100, 86, 66, 49, 32, 15, 0]
+const present = [100, 83, 66, 49, 32, 15, 0]
 let data = ["name", 0, 0, 0, [8, 8, 8, 8, 8, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
 const buttonStatusClearer1 = new CustomEvent("clearStat1", { detail: { any: 'data' } });
 const buttonStatusClearer2 = new CustomEvent("clearStat2", { detail: { any: 'data' } });
