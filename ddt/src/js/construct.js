@@ -1,5 +1,6 @@
 let page = 0
-const present = [100, 80, 60, 40, 20, 0]
+const present = [100, 85, 70, 55, 40, 20, 0]
+let data = ["name", 0, 0, 0, [8, 8, 8, 8, 8, 8], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
 const buttonStatusClearer1 = new CustomEvent("clearStat1", { detail: { any: 'data' } });
 const buttonStatusClearer2 = new CustomEvent("clearStat2", { detail: { any: 'data' } });
 const construct__page = document.querySelector("#construct__page")
@@ -10,6 +11,11 @@ const prev = document.querySelector("#prev")
 
 console.log(bar)
 
+
+function saveData(dataContent, dataId){
+    data[dataId] = dataContent
+    console.log(data)
+}
 
 
 // 1я страница
@@ -34,22 +40,32 @@ page0_content.appendChild(page0_input1)
 const page0_text1 = document.createElement("p")
 page0_text1.textContent = "Имя"
 page0_content.appendChild(page0_text1)
+page0_input1.addEventListener("change", function(event){
+    saveData(String(page0_input1.value), 0)
+    // console.log(event.target.value)
+})
 
 const page0_input2 = document.createElement("input")
-page0_input2.type = "text"
+page0_input2.type = "number"
 page0_input2.classList.add("content__input")
 page0_content.appendChild(page0_input2)
 const page0_text2 = document.createElement("p")
 page0_text2.textContent = "Уровень"
 page0_content.appendChild(page0_text2)
+page0_input2.addEventListener("change", function(event){
+    saveData(page0_input2.value, 1)
+    // console.log(event.target.value)
+})
 
 
+construct__page.appendChild(page0)
 
 
 
 class ButtonPage1{
-    constructor(txt){
+    constructor(txt, id){
         this.status = 0
+        this.id = id
         this.border = document.createElement("div")
         this.border.classList.add("content2__punct_border")
         this.button = document.createElement("button")
@@ -69,6 +85,7 @@ class ButtonPage1{
             this.button.classList.remove("content2__punct")
             this.button.classList.add("content2__punct__presed")
             this.status = 1
+            saveData(id, 2)
         })
         document.addEventListener("clearStat1", () => {
             this.button.classList.remove("content2__punct__presed")
@@ -79,7 +96,7 @@ class ButtonPage1{
 }
 
 class ButtonPage2{
-    constructor(txt){
+    constructor(txt, id){
         this.status = 0
         this.border = document.createElement("div")
         this.border.classList.add("content2__punct_border")
@@ -100,6 +117,7 @@ class ButtonPage2{
             this.button.classList.remove("content2__punct")
             this.button.classList.add("content2__punct__presed")
             this.status = 1
+            saveData(id, 3)
         })
         document.addEventListener("clearStat2", () => {
             this.button.classList.remove("content2__punct__presed")
@@ -113,10 +131,12 @@ class ButtonPage3{
     constructor(txt){
 
         this.border = document.createElement("div")
+        this.border.classList.add("content3__punct")
 
         this.infoPage = document.createElement("div")
 
         this.controlPage = document.createElement("div")
+        this.controlPage.classList.add("content3__punct_control")
 
         this.name = document.createElement("h2")
         this.name.textContent = txt
@@ -124,11 +144,16 @@ class ButtonPage3{
         this.value = document.createElement("p")
         this.value.textContent = "8"
 
+        // this.Button = document.createElement("checkbox")
+        // this.plusButton.textContent = "+"
+
         this.plusButton = document.createElement("button")
         this.plusButton.textContent = "+"
+        this.plusButton.classList.add("content3__punct_control_button")
 
         this.digrButton = document.createElement("button")
         this.digrButton.textContent = "-"
+        this.digrButton.classList.add("content3__punct_control_button")
 
 
         this.border.appendChild(this.infoPage)
@@ -137,6 +162,8 @@ class ButtonPage3{
         this.infoPage.appendChild(this.value)
         this.controlPage.appendChild(this.plusButton)
         this.controlPage.appendChild(this.digrButton)
+
+
 
 
     
@@ -173,43 +200,43 @@ const page1_content = document.createElement("div")
 page1_content.classList.add("content2")
 page1.appendChild(page1_content)
 
-let p1b0 = new ButtonPage1("Артефактор")
+let p1b0 = new ButtonPage1("Артефактор", 1)
 page1_content.appendChild(p1b0.border)
 
-let p1b1 = new ButtonPage1("Бард")
+let p1b1 = new ButtonPage1("Бард", 2)
 page1_content.appendChild(p1b1.border)
 
-let p1b2 = new ButtonPage1("Варвар")
+let p1b2 = new ButtonPage1("Варвар", 3)
 page1_content.appendChild(p1b2.border)
 
-let p1b3 = new ButtonPage1("Воин")
+let p1b3 = new ButtonPage1("Воин", 4)
 page1_content.appendChild(p1b3.border)
 
-let p1b4 = new ButtonPage1("Волшебник")
+let p1b4 = new ButtonPage1("Волшебник", 5)
 page1_content.appendChild(p1b4.border)
 
-let p1b5 = new ButtonPage1("Друид")
+let p1b5 = new ButtonPage1("Друид", 6)
 page1_content.appendChild(p1b5.border)
 
-let p1b6 = new ButtonPage1("Жрец")
+let p1b6 = new ButtonPage1("Жрец", 7)
 page1_content.appendChild(p1b6.border)
 
-let p1b7 = new ButtonPage1("Колдун")
+let p1b7 = new ButtonPage1("Колдун", 8)
 page1_content.appendChild(p1b7.border)
 
-let p1b8 = new ButtonPage1("Монах")
+let p1b8 = new ButtonPage1("Монах", 9)
 page1_content.appendChild(p1b8.border)
 
-let p1b9 = new ButtonPage1("Паладин")
+let p1b9 = new ButtonPage1("Паладин", 10)
 page1_content.appendChild(p1b9.border)
 
-let p1b10 = new ButtonPage1("Плут")
+let p1b10 = new ButtonPage1("Плут", 11)
 page1_content.appendChild(p1b10.border)
 
-let p1b11 = new ButtonPage1("Следопыт")
+let p1b11 = new ButtonPage1("Следопыт", 12)
 page1_content.appendChild(p1b11.border)
 
-let p1b12 = new ButtonPage1("Чародей")
+let p1b12 = new ButtonPage1("Чародей", 13)
 page1_content.appendChild(p1b12.border)
 
 
@@ -230,61 +257,61 @@ const page2_content = document.createElement("div")
 page2_content.classList.add("content2")
 page2.appendChild(page2_content)
 
-let p2b0 = new ButtonPage2("Аасимар")
+let p2b0 = new ButtonPage2("Аасимар", 1)
 page2_content.appendChild(p2b0.border)
 
-let p2b1 = new ButtonPage2("Ведьмовская кровь")
+let p2b1 = new ButtonPage2("Ведьмовская кровь", 2)
 page2_content.appendChild(p2b1.border)
 
-let p2b2 = new ButtonPage2("Возрождённый")
+let p2b2 = new ButtonPage2("Возрождённый", 3)
 page2_content.appendChild(p2b2.border)
 
-let p2b3 = new ButtonPage2("Волколак")
+let p2b3 = new ButtonPage2("Волколак", 4)
 page2_content.appendChild(p2b3.border)
 
-let p2b4 = new ButtonPage2("Гном")
+let p2b4 = new ButtonPage2("Гном", 5)
 page2_content.appendChild(p2b4.border)
 
-let p2b5 = new ButtonPage2("Голиаф")
+let p2b5 = new ButtonPage2("Голиаф", 6)
 page2_content.appendChild(p2b5.border)
 
-let p2b6 = new ButtonPage2("Дампир")
+let p2b6 = new ButtonPage2("Дампир", 7)
 page2_content.appendChild(p2b6.border)
 
-let p2b7 = new ButtonPage2("Дварф")
+let p2b7 = new ButtonPage2("Дварф", 8)
 page2_content.appendChild(p2b7.border)
 
-let p2b8 = new ButtonPage2("Драконорождённый")
+let p2b8 = new ButtonPage2("Драконорождённый", 9)
 page2_content.appendChild(p2b8.border)
 
-let p2b9 = new ButtonPage2("Калаштар")
+let p2b9 = new ButtonPage2("Калаштар", 10)
 page2_content.appendChild(p2b9.border)
 
-let p2b10 = new ButtonPage2("Кованый")
+let p2b10 = new ButtonPage2("Кованый", 11)
 page2_content.appendChild(p2b10.border)
 
-let p2b11 = new ButtonPage2("Кхоравар")
+let p2b11 = new ButtonPage2("Кхоравар", 12)
 page2_content.appendChild(p2b11.border)
 
-let p2b12 = new ButtonPage2("Орк")
+let p2b12 = new ButtonPage2("Орк", 13)
 page2_content.appendChild(p2b12.border)
 
-let p2b13 = new ButtonPage2("Полурослик")
+let p2b13 = new ButtonPage2("Полурослик", 14)
 page2_content.appendChild(p2b13.border)
 
-let p2b14 = new ButtonPage2("Тифлинг")
+let p2b14 = new ButtonPage2("Тифлинг", 15)
 page2_content.appendChild(p2b14.border)
 
-let p2b15 = new ButtonPage2("Человек")
+let p2b15 = new ButtonPage2("Человек", 16)
 page2_content.appendChild(p2b15.border)
 
-let p2b16 = new ButtonPage2("Ченжлинг")
+let p2b16 = new ButtonPage2("Ченжлинг", 17)
 page2_content.appendChild(p2b16.border)
 
-let p2b17 = new ButtonPage2("Шифтер")
+let p2b17 = new ButtonPage2("Шифтер", 18)
 page2_content.appendChild(p2b17.border)
 
-let p2b18 = new ButtonPage2("Эльф")
+let p2b18 = new ButtonPage2("Эльф", 19)
 page2_content.appendChild(p2b18.border)
 
 
@@ -303,6 +330,19 @@ page3_title.appendChild(page3_title_p)
 const page3_content = document.createElement("div")
 page3_content.classList.add("content3")
 page3.appendChild(page3_content)
+
+let counter1 = document.createElement("div")
+counter1.classList.add("counter")
+page3_content.appendChild(counter1)
+
+let counter2 = document.createElement("div")
+counter2.classList.add("span__counter")
+page3_content.appendChild(counter2)
+
+let counter3 = document.createElement("div")
+counter3.classList.add("span__counter")
+page3_content.appendChild(counter3)
+
 
 let p3b0 = new ButtonPage3("Сила")
 page3_content.appendChild(p3b0.border)
@@ -326,7 +366,7 @@ page3_content.appendChild(p3b5.border)
 
 
 
-const page_index = [page0, page1, page2, page3, page0, page0]
+const page_index = [page0, page1, page2, page3, page0, page0, page0]
 
 
 function constructUpdate(paged){
@@ -348,7 +388,7 @@ function constructUpdate(paged){
 
 
 next.addEventListener("click", () => {
-    if (page < 5){
+    if (page < 6){
 
         
         ++page
